@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Entrar | UP Fitness Brasil{% endblock %}
+{% block content %}
+<section class="login-area">
+  <form method="post" class="form-card login-card">
+    <span class="eyebrow">ÁREA RESTRITA</span><h1>SEJA <em>BEM-VINDO.</em></h1>
+    <label>E-mail<input type="email" name="email" required placeholder="seu@email.com"></label>
+    <label>Senha<input type="password" name="password" required placeholder="Sua senha"></label>
+    <button class="btn primary full" type="submit">ENTRAR ↗</button>
+    <p class="privacy">Área exclusiva para alunos e equipe da academia.</p>
+  </form>
+</section>
+{% endblock %}

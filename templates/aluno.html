@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Minha área | UP Fitness{% endblock %}
+{% block content %}
+<section class="dashboard">
+  <span class="eyebrow">UP FITNESS / ÁREA DO ALUNO</span><h1>OLÁ, <em>{{ user.name }}.</em></h1>
+  <div class="admin-section"><h2>MEUS DADOS</h2><p><strong>E-mail:</strong> {{ user.email }}</p><p><strong>Situação:</strong> Conta de aluno</p><p class="privacy">Sua área está preparada para receber os dados da matrícula e pagamentos após a aprovação e ativação do cadastro pela equipe.</p></div>
+  <div class="admin-section"><h2>MEUS PAGAMENTOS</h2>{% if payments %}<ul class="simple-list">{% for p in payments %}<li>{{ p.description }} <span>{{ p.status }}</span></li>{% endfor %}</ul>{% else %}<p>Nenhum pagamento cadastrado.</p>{% endif %}</div>
+</section>
+{% endblock %}

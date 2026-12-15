@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Matrícula | UP Fitness Brasil{% endblock %}
+{% block content %}
+<section class="page-head"><span class="eyebrow">UP FITNESS BRASIL / MATRÍCULA</span><h1>SEU PRÓXIMO PASSO<br><em>COMEÇA AQUI.</em></h1><p>Preencha seus dados. A equipe da academia analisará sua solicitação.</p></section>
+<section class="form-wrap">
+  <form method="post" class="form-card">
+    <h2>SEUS DADOS</h2>
+    <div class="form-grid">
+      <label class="wide">Nome completo *<input name="name" required placeholder="Seu nome completo"></label>
+      <label>CPF *<input name="cpf" required placeholder="000.000.000-00"></label>
+      <label>Data de nascimento *<input type="date" name="birth" required></label>
+      <label>WhatsApp *<input name="phone" required placeholder="(00) 00000-0000"></label>
+      <label>E-mail *<input type="email" name="email" required placeholder="seu@email.com"></label>
+      <label class="wide">Endereço<input name="address" placeholder="Rua, número, bairro e cidade"></label>
+    </div>
+    <h2 class="form-subtitle">ESCOLHA SEU PLANO</h2>
+    <label>Plano desejado *
+      <select name="plan_id" required>
+        <option value="">Selecione uma opção</option>
+        {% for plan in plans %}<option value="{{ plan.id }}">{{ plan.name }} — {{ plan.price }}</option>{% endfor %}
+      </select>
+    </label>
+    <label>Observações (opcional)<textarea name="notes" rows="3" placeholder="Escreva aqui alguma informação que queira compartilhar."></textarea></label>
+    <p class="privacy">Ao enviar, seus dados serão encaminhados à equipe da UP Fitness Brasil para análise da matrícula. Evite inserir informações de saúde neste formulário.</p>
+    <button class="btn primary full" type="submit">ENVIAR SOLICITAÇÃO ↗</button>
+  </form>
+</section>
+{% endblock %}

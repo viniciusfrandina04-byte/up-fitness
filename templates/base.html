@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}UP Fitness Brasil{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="{{ url_for('index') }}">
+    <img src="{{ url_for('static', filename='img/logo-up-fitness.webp') }}" alt="UP Fitness Brasil">
+  </a>
+  <nav>
+    <a href="{{ url_for('index') }}#sobre">Sobre</a>
+    <a href="{{ url_for('index') }}#modalidades">Modalidades</a>
+    <a href="{{ url_for('index') }}#planos">Planos</a>
+    <a href="{{ url_for('index') }}#horarios">Horários</a>
+    <a class="nav-cta" href="{{ url_for('matricula') }}">Matricule-se</a>
+    {% if session.get('user_id') %}
+      <a href="{{ url_for('admin') if session.get('role') in ['admin','staff'] else url_for('aluno') }}">Minha área</a>
+      <a href="{{ url_for('sair') }}">Sair</a>
+    {% else %}
+      <a href="{{ url_for('login') }}">Entrar</a>
+    {% endif %}
+  </nav>
+</header>
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="alerts">
+      {% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
+<main>{% block content %}{% endblock %}</main>
+<footer>
+  <img src="{{ url_for('static', filename='img/logo-up-fitness.webp') }}" alt="" class="footer-logo">
+  <p>UP FITNESS BRASIL · Treine. Evolua. Conquiste.</p>
+  <p>WhatsApp: XXXXX · Instagram: XXXXX · Endereço: XXXXX</p>
+  <small>© UP Fitness Brasil</small>
+</footer>
+</body>
+</html>

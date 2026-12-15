@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow">UP FITNESS BRASIL</span>
+    <h1>SUA MELHOR<br><em>VERSÃO</em><br>COMEÇA AQUI.</h1>
+    <p>Treine com propósito. Supere seus limites. Evolua todos os dias.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('matricula') }}">QUERO ME MATRICULAR <span>↗</span></a>
+      <a class="btn ghost" href="#sobre">CONHEÇA A ACADEMIA</a>
+    </div>
+  </div>
+  <div class="hero-mark">
+    <img src="{{ url_for('static', filename='img/logo-up-fitness.webp') }}" alt="Logo UP Fitness Brasil">
+    <div class="vertical-tag">FORÇA · FOCO · EVOLUÇÃO</div>
+  </div>
+  <div class="hero-bottom"><span>MOVE YOUR LIMITS</span><span>01 / 04</span></div>
+</section>
+
+<section class="intro section" id="sobre">
+  <div class="section-kicker">01 / SOBRE A UP</div>
+  <div><h2>MAIS QUE TREINO.<br><em>UMA EVOLUÇÃO.</em></h2>
+  <p class="lead">Um espaço para você cuidar de si, desenvolver sua força e conquistar seus objetivos.</p>
+  <p>Na UP Fitness Brasil, cada treino é um passo na direção da sua melhor versão. Venha fazer parte dessa energia.</p></div>
+</section>
+
+<section class="dark-section section" id="modalidades">
+  <div class="section-kicker">02 / O QUE VOCÊ ENCONTRA</div>
+  <h2>TREINE DO SEU <em>JEITO.</em></h2>
+  <div class="feature-grid">
+    <article class="feature"><span>01</span><div class="feature-icon">↗</div><h3>MUSCULAÇÃO</h3><p>Força, resistência e evolução no seu ritmo.</p></article>
+    <article class="feature"><span>02</span><div class="feature-icon">＋</div><h3>CONDICIONAMENTO</h3><p>Mais disposição para os desafios do dia a dia.</p></article>
+    <article class="feature"><span>03</span><div class="feature-icon">◎</div><h3>ACOMPANHAMENTO</h3><p>Orientação para tornar cada treino mais eficiente.</p></article>
+  </div>
+  <p class="note">Modalidades e serviços sujeitos à confirmação pela academia.</p>
+</section>
+
+<section class="section plans" id="planos">
+  <div class="section-kicker">03 / PLANOS</div>
+  <h2>SEU PRÓXIMO PASSO<br><em>COMEÇA AGORA.</em></h2>
+  <div class="plan-grid">
+    {% for plan in plans %}
+    <article class="plan-card">
+      <span class="plan-label">UP FITNESS</span>
+      <h3>{{ plan.name }}</h3>
+      <div class="price">{{ plan.price }}</div>
+      <p>{{ plan.description }}</p>
+      <a class="btn outline" href="{{ url_for('matricula') }}">ESCOLHER PLANO ↗</a>
+    </article>
+    {% endfor %}
+  </div>
+  <p class="note">Valores e condições: consulte a equipe da UP Fitness Brasil.</p>
+</section>
+
+<section class="hours section" id="horarios">
+  <div><div class="section-kicker">04 / FUNCIONAMENTO</div><h2>SEU HORÁRIO.<br><em>SUA EVOLUÇÃO.</em></h2></div>
+  <div class="hours-list">
+    <div><span>SEGUNDA A SEXTA</span><strong>05:40 — 22:00</strong></div>
+    <div><span>SÁBADO</span><strong>08:00 — 12:00</strong></div>
+    <div><span>DOMINGO</span><strong>Consulte a academia</strong></div>
+  </div>
+</section>
+
+<section class="join">
+  <span>ESTÁ PRONTO PARA COMEÇAR?</span>
+  <h2>VEM SER <em>UP.</em></h2>
+  <a class="btn dark-btn" href="{{ url_for('matricula') }}">FAZER MINHA MATRÍCULA ↗</a>
+</section>
+{% endblock %}

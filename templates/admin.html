@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Painel administrativo | UP Fitness{% endblock %}
+{% block content %}
+<section class="dashboard">
+  <div class="dashboard-head"><div><span class="eyebrow">UP FITNESS / ADMINISTRAÇÃO</span><h1>PAINEL <em>INTERNO.</em></h1><p>Olá, {{ session.get('name') }}. Gerencie as solicitações da academia.</p></div><span class="admin-chip">ACESSO {{ session.get('role')|upper }}</span></div>
+  <div class="stats">
+    <div><span>PENDENTES</span><strong>{{ counts.pending }}</strong></div>
+    <div><span>APROVADAS</span><strong>{{ counts.approved }}</strong></div>
+    <div><span>RECUSADAS</span><strong>{{ counts.rejected }}</strong></div>
+  </div>
+  <div class="admin-section"><h2>SOLICITAÇÕES DE MATRÍCULA</h2>
+    <div class="table-wrap"><table><thead><tr><th>Aluno</th><th>Contato</th><th>Plano</th><th>Status</th><th>Ações</th></tr></thead><tbody>
+    {% for a in applications %}<tr><td><strong>{{ a.name }}</strong><small>{{ a.email }} · CPF {{ a.cpf }}</small></td><td>{{ a.phone }}</td><td>{{ a.plan_name or 'Não informado' }}</td><td><span class="status {{ a.status|lower }}">{{ a.status }}</span></td><td class="actions-cell">
+      {% if a.status == 'Pendente' %}
+      <form method="post" action="{{ url_for('update_application', application_id=a.id, action='aprovar') }}"><button class="mini approve">Aprovar</button></form>
+      <form method="post" action="{{ url_for('update_application', application_id=a.id, action='recusar') }}"><button class="mini reject">Recusar</button></form>
+      {% else %}—{% endif %}
+    </td></tr>{% else %}<tr><td colspan="5">Ainda não há solicitações.</td></tr>{% endfor %}
+    </tbody></table></div>
+  </div>
+  {% if session.get('role') == 'admin' %}
+  <div class="admin-columns">
+    <div class="admin-section"><h2>ADICIONAR PLANO</h2><form method="post" action="{{ url_for('add_plan') }}" class="stack-form"><label>Nome<input name="name" required placeholder="Ex.: Plano Família"></label><label>Preço / texto<input name="price" value="A consultar"></label><label>Descrição<input name="description"></label><button class="btn primary">ADICIONAR PLANO</button></form><ul class="simple-list">{% for p in plans %}<li>{{ p.name }} <span>{{ p.price }}</span></li>{% endfor %}</ul></div>
+    <div class="admin-section"><h2>CADASTRAR FUNCIONÁRIO</h2><form method="post" action="{{ url_for('add_staff') }}" class="stack-form"><label>Nome<input name="name" required></label><label>E-mail<input name="email" type="email" required></label><label>Senha (mínimo 8 caracteres)<input name="password" type="password" minlength="8" required></label><button class="btn primary">CRIAR ACESSO</button></form><h3>Equipe cadastrada</h3><ul class="simple-list">{% for s in staff %}<li>{{ s.name }} <span>{{ s.role }}</span></li>{% endfor %}</ul></div>
+  </div>
+  {% endif %}
+</section>
+{% endblock %}
